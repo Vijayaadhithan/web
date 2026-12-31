@@ -116,9 +116,8 @@
         <p class="kicker">Research 02 / Computer vision &amp; HTR</p>
         <h1>Swedish handwritten text recognition</h1>
         <p class="case-lead">
-          A layout-to-transcription pipeline for historical Swedish union
-          manuscripts combining Laypa baseline detection, Loghi transfer
-          learning, and structured PageXML output.
+          Our team turned handwritten Swedish union records into digital text
+          while preserving the original reading order.
         </p>
         <dl class="case-meta">
           <div>
@@ -171,12 +170,10 @@
 
       <section class="case-block reveal">
         <p class="kicker">Pipeline</p>
-        <h2>From raw manuscript scans to reading-order XML.</h2>
+        <h2>Reading historical manuscripts.</h2>
         <p>
-          Historical union reports suffer from bleed-through, uneven baselines,
-          and cursive variation. We paired automated layout segmentation with
-          transfer-learned line recognition to output machine-readable Unicode
-          text in structured PageXML.
+          Ink bleed and uneven handwriting made lines difficult to separate. We
+          used Laypa to locate lines and fine-tuned Loghi to transcribe them.
         </p>
         <ol class="pipeline" aria-label="System flow">
           <li>
@@ -196,7 +193,7 @@
 
       <section class="case-block reveal">
         <p class="kicker">Documented evaluation</p>
-        <h2>Historical results in experimental context.</h2>
+        <h2>How accurate were the transcriptions?</h2>
         <div class="metric-pair">
           <div>
             <strong>2.56%</strong><span>Character error rate (CER)</span>
@@ -204,11 +201,9 @@
           <div><strong>44.59%</strong><span>Word error rate (WER)</span></div>
         </div>
         <p>
-          Evaluated on 1,725 images (random 90/10 train–validation split,
-          averaged over five test runs) using TensorFlow 2 in Apptainer
-          containers on an NVIDIA A100 40 GB GPU. CER and WER capture distinct
-          aspects of transcription quality—both are reported together rather
-          than cherry-picking CER alone.
+          We averaged five runs on 1,725 images with a random 90/10 training and
+          validation split. We used TensorFlow 2 in Apptainer on an NVIDIA A100
+          40 GB GPU.
         </p>
         <div class="tag-row">
           <span>Laypa</span><span>Loghi</span><span>TensorFlow 2</span
@@ -254,6 +249,6 @@
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
-    <script src="../assets/js/main.js?v=98c88362d737"></script>
+    <script src="../assets/js/main.js?v=a579c8bb8c3a"></script>
   </body>
 </html>

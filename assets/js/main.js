@@ -316,7 +316,7 @@ const commerceSteps = [
       { label: "Trait: Lightweight", kind: "added" },
     ],
     explanation:
-      "Creates persistent shopping task, runs Qdrant dense + BM25 retrieval, and grounds highlights in supplied catalog records.",
+      "Saves the shopper’s preferences and finds lightweight walking shoes in the catalog.",
   },
   {
     turn: "Turn 02",
@@ -328,7 +328,7 @@ const commerceSteps = [
       { label: "+ Price: ≤ $60", kind: "added" },
     ],
     explanation:
-      "Retains prior requirements, applies mandatory PostgreSQL price filter against historical observations, and re-ranks candidates.",
+      "Narrows the search to lightweight walking shoes within the budget, using recorded prices.",
   },
   {
     turn: "Turn 03",
@@ -339,7 +339,7 @@ const commerceSteps = [
       { label: "Unknowns flagged", kind: "action" },
     ],
     explanation:
-      "Resolves coreference to prior results and contrasts supplied listing fields while marking missing specs explicitly.",
+      "Compares the first two results and flags details missing from the listings.",
   },
 ];
 

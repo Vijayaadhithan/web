@@ -115,9 +115,8 @@
         <p class="kicker">Project 01 / Search &amp; data engineering</p>
         <h1>Querix Search</h1>
         <p class="case-lead">
-          Tenant-scoped hybrid search connecting ambiguous natural-language
-          intent with relevant inventory—from catalog ETL to ranking APIs and
-          analytics.
+          A marketplace search engine that handles exact filters and everyday
+          language while keeping each customer’s catalog separate.
         </p>
         <dl class="case-meta">
           <div>
@@ -155,12 +154,11 @@
 
       <section class="case-block case-summary reveal">
         <p class="kicker">The problem</p>
-        <h2>Catalogs rarely speak the way shoppers search.</h2>
+        <h2>Shoppers use different words than sellers.</h2>
         <p>
-          Marketplace listings have messy attributes and inconsistent
-          categories, while users submit typos, partial constraints, and
-          descriptive intent. Querix Search bridges that gap with strict tenant
-          isolation and predictable serving latency.
+          A shopper might ask for “breathable shoes for daily walking” when
+          listings only mention mesh uppers. Querix combines keyword and
+          semantic search to find relevant products.
         </p>
       </section>
 
@@ -189,12 +187,11 @@
 
       <section class="case-block reveal">
         <p class="kicker">Key engineering decision</p>
-        <h2>Spend model calls only where interpretation adds value.</h2>
+        <h2>When does a search need AI?</h2>
         <p>
-          Exact category lookups with explicit filters take an indexed database
-          path with zero embedding calls. Descriptive or ambiguous queries
-          invoke hybrid vector + BM25 retrieval and reranking. Toggle below to
-          inspect both paths.
+          Exact filters go straight to SQL without an embedding call. For
+          descriptive queries, Querix combines vector and keyword results, then
+          reranks them. Try both paths below.
         </p>
         <div class="case-sim-wrap">
           <div
@@ -318,7 +315,7 @@
 
       <section class="case-block reveal">
         <p class="kicker">Implementation</p>
-        <h2>Three clean boundaries, one serving contract.</h2>
+        <h2>How Querix serves a search.</h2>
         <div class="case-columns">
           <div>
             <h3>Search &amp; serving</h3>
@@ -341,9 +338,8 @@
             </p>
             <h3>Graceful degradation</h3>
             <p>
-              Serving readiness checks, bounded admission, persistent lexical
-              indexes, and explicit fallback if a vector branch or hosted
-              reranker is unavailable.
+              Readiness checks and request limits protect the API. Search can
+              fall back if vector retrieval or reranking fails.
             </p>
           </div>
         </div>
@@ -420,6 +416,6 @@
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
-    <script src="../assets/js/main.js?v=98c88362d737"></script>
+    <script src="../assets/js/main.js?v=a579c8bb8c3a"></script>
   </body>
 </html>

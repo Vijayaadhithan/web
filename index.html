@@ -134,12 +134,11 @@
           </div>
           <h1 id="hero-title">AI/ML Engineer<span>.</span></h1>
           <p class="hero-specialty">
-            GenAI, hybrid retrieval &amp; production data systems.
+            GenAI, hybrid search &amp; data engineering.
           </p>
           <p class="hero-lead">
-            Building enterprise AI at <strong>Accenture</strong>—concurrent
-            LLM extraction, claims intelligence, and serverless GCP pipelines.
-            Creator of <strong>Querix</strong>.
+            I build claims analysis tools at <strong>Accenture</strong> and
+            created <strong>Querix</strong>, a marketplace search engine.
           </p>
           <div class="hero-actions">
             <a
@@ -305,8 +304,7 @@
               <h2>Production AI.<br />Measured end to end.</h2>
             </div>
             <p>
-              Ingestion, concurrent extraction, retrieval evaluation, and cloud
-              orchestration.
+              How I improved claims processing and search accuracy.
             </p>
           </div>
           <article class="current-role reveal">
@@ -326,47 +324,41 @@
               <div>
                 <span class="contribution-number">01</span>
                 <div>
-                  <h4>Honda Agent — GenAI extraction engine</h4>
+                  <h4>Honda Agent — claims extraction</h4>
                   <p>
-                    Engineered the multi-format Pandas ingestion layer,
-                    concurrent LLM extraction pipeline, and tri-layer AI
-                    confidence scoring for the Claims Intelligence Workspace.
+                    Built a pipeline that extracts claims data from multiple
+                    file formats and scores each result’s reliability.
                   </p>
                 </div>
               </div>
               <div>
                 <span class="contribution-number">02</span>
                 <div>
-                  <h4>Explainable claims-to-project matching</h4>
+                  <h4>Claims-to-project matching</h4>
                   <p>
-                    Re-architected GCP retrieval with rule-based filters,
-                    negative keyword guards, and rejection-reason audits—reaching
-                    <strong>93% peak accuracy</strong> and
-                    <strong>85% binning coverage</strong>.
+                    Added filters and logged why matches were rejected. Reached
+                    <strong>93% peak accuracy</strong> and <strong>85% binning
+                    coverage</strong>.
                   </p>
                 </div>
               </div>
               <div>
                 <span class="contribution-number">03</span>
                 <div>
-                  <h4>Real-time vector sync &amp; cloud orchestration</h4>
+                  <h4>Real-time search updates</h4>
                   <p>
-                    Maintained live BigQuery-to-Google Vector Index
-                    synchronization alongside serverless Cloud Run workflows,
-                    cutting missed projects from
-                    <strong>500 to &lt;10 per week</strong>.
+                    Synced the index with BigQuery. Missed projects fell from
+                    <strong>500 to fewer than 10 per week</strong>.
                   </p>
                 </div>
               </div>
               <div>
                 <span class="contribution-number">04</span>
                 <div>
-                  <h4>Source selection, evals &amp; knowledge graphs</h4>
+                  <h4>Hybrid search</h4>
                   <p>
-                    Built metadata-based source identification, evaluated
-                    retrieval under skewed distributions, contributed to
-                    ontology normalization, and cut candidate projects per claim
-                    by <strong>40%</strong> via hybrid search.
+                    Combined keyword and semantic search to reduce candidate
+                    projects per claim by <strong>40%</strong>.
                   </p>
                 </div>
               </div>
@@ -377,7 +369,7 @@
                 GCP Workflows · Hybrid Search
               </p>
               <a class="text-link" href="work/enterprise-ai.html"
-                >Architecture &amp; scope breakdown
+                >Read case study
                 <span class="link-arrow" aria-hidden="true">↗</span></a
               >
             </div>
@@ -390,8 +382,7 @@
               <h3>Juspay</h3>
               <h4>Software Test Engineer</h4>
               <p>
-                Automated UPI payment-flow verification and histogram-based
-                visual regression suites.
+                Automated UPI payment tests and visual regression checks.
               </p>
             </article>
             <article class="earlier-role reveal">
@@ -400,8 +391,8 @@
               <h3>Farmfam</h3>
               <h4>Data Analyst Intern</h4>
               <p>
-                Built Tableau acquisition dashboards, exploratory analytics, and
-                preprocessing pipelines.
+                Built data pipelines and Tableau dashboards to track
+                acquisition.
               </p>
             </article>
             <article class="earlier-role reveal">
@@ -410,8 +401,8 @@
               <h3>Cognizant</h3>
               <h4>Programmer Analyst</h4>
               <p>
-                Led Python data-migration validation and automated end-to-end
-                application testing.
+                Led data migration checks in Python and automated end-to-end
+                tests.
               </p>
             </article>
           </div>
@@ -425,8 +416,7 @@
             <h2>Products I’ve built.</h2>
           </div>
           <p>
-            End-to-end engineering across hybrid retrieval, stateful
-            conversational AI, and full-stack platforms.
+            Search, shopping assistants, and local commerce.
           </p>
         </div>
 
@@ -600,16 +590,14 @@
             <p class="project-category">01 / Search &amp; data engineering</p>
             <h3>Querix Search</h3>
             <p>
-              Tenant-scoped hybrid search that routes straightforward filters to
-              indexed SQL and ambiguous queries through vector + BM25 fusion and
-              reranking.
+              Shoppers can filter by brand and size or describe what they need
+              in their own words.
             </p>
             <dl class="project-scope">
-              <dt>Architecture &amp; ownership</dt>
+              <dt>What I built</dt>
               <dd>
-                Incremental Parquet ETL, query planner &amp; FastAPI retrieval
-                engine, graceful degradation, React docs &amp; private
-                analytics.
+                Catalog pipeline, search API, developer docs, and analytics
+                dashboards.
               </dd>
             </dl>
             <div class="tag-row">
@@ -680,8 +668,8 @@
                 <span class="state-chip is-added">Trait: Lightweight</span>
               </div>
               <p class="turn-action-line" data-demo-explanation>
-                Creates persistent shopping task, runs Qdrant dense + BM25
-                retrieval, and grounds highlights in supplied catalog records.
+                Saves the shopper’s preferences and finds lightweight walking
+                shoes in the catalog.
               </p>
             </div>
 
@@ -694,15 +682,14 @@
             <p class="project-category">02 / Conversational AI</p>
             <h3>Conversational Commerce</h3>
             <p>
-              Stateful shopping system that carries constraints across turns,
-              enforces authoritative PostgreSQL filters, and grounds comparisons
-              in catalog evidence.
+              A shopping assistant that remembers preferences, applies budgets,
+              and compares products using catalog data.
             </p>
             <dl class="project-scope">
-              <dt>Architecture &amp; ownership</dt>
+              <dt>What I built</dt>
               <dd>
-                Reproducible DuckDB catalog ETL, Qdrant dense + BM25 backend,
-                SSE streaming, rolling memory, and frontend integration.
+                Catalog pipeline, search backend, and chat integration for
+                streaming product cards.
               </dd>
             </dl>
             <div class="tag-row">
@@ -754,14 +741,13 @@
             <p class="project-category">03 / Full-stack systems</p>
             <h3>DoorStep</h3>
             <p>
-              Multi-role local commerce platform connecting customers, shops,
-              and service providers across React web and native Kotlin Android.
+              Customers can order from local shops and book services on the web
+              or Android.
             </p>
             <dl class="project-scope">
-              <dt>Architecture &amp; ownership</dt>
+              <dt>What I built</dt>
               <dd>
-                Shared Express/TypeScript API, Drizzle/PostgreSQL schema,
-                BullMQ background jobs, SSE events, and mobile integration.
+                Shared API, database schema, background jobs, and notifications.
               </dd>
             </dl>
             <div class="tag-row">
@@ -787,9 +773,8 @@
         <p class="independent-context reveal">
           <span class="context-mark" aria-hidden="true">↳</span>
           <span
-            ><strong>Creator &amp; Engineer, Querix.</strong> Independent
-            product engineering, with a commercialization collaboration through
-            Empowernet.</span
+            ><strong>Creator &amp; Engineer, Querix.</strong> Independent project with
+            commercialization support from Empowernet.</span
           >
         </p>
       </section>
@@ -802,8 +787,7 @@
               <h2>Grounded in<br />evaluation and evidence.</h2>
             </div>
             <p>
-              Controlled experiments, vision pipelines, and applied RAG
-              prototyping.
+              Streaming emissions, handwriting recognition, and staffing.
             </p>
           </div>
           <div class="research-grid">
@@ -814,9 +798,8 @@
               </div>
               <h3>Is Twitch sustainable?</h3>
               <p>
-                Quantified live-streaming carbon emissions by combining
-                controlled AWS experiments (Frankfurt &amp; San Francisco) with
-                real-world Twitch API telemetry.
+                Estimated streaming emissions using AWS experiments and Twitch
+                viewing data.
               </p>
               <div class="tag-row">
                 <span>Experimental design</span><span>OLS regression</span
@@ -843,9 +826,8 @@
               </div>
               <h3>Swedish handwritten text recognition</h3>
               <p>
-                Layout-to-transcription pipeline for historical manuscripts
-                using Laypa, Loghi transfer learning, and PageXML output
-                (<strong>2.56% CER</strong> / 44.59% WER on 1,725 pages).
+                Our team tested 1,725 manuscript pages. Error rates averaged
+                <strong>2.56% for characters</strong> and 44.59% for words.
               </p>
               <div class="tag-row">
                 <span>TensorFlow</span><span>Loghi</span><span>Laypa</span
@@ -866,9 +848,8 @@
             <div>
               <h3>Project Staffing Assistant</h3>
               <p>
-                Multi-agent RAG prototype matching candidates and surfacing
-                skill gaps with FAISS, <code>bge-reranker-large</code>, Flask,
-                and Streamlit.
+                Built a multi-agent RAG prototype that ranks candidates,
+                explains matches, and flags skill gaps.
               </p>
             </div>
             <span class="supporting-arrow" aria-hidden="true">↗</span>
@@ -898,7 +879,7 @@
             <p class="kicker">04 / Core stack</p>
             <h2>Tools behind the systems.</h2>
           </div>
-          <p>Focused across AI retrieval, cloud data engineering, and delivery.</p>
+          <p>AI, cloud infrastructure, and application development.</p>
         </div>
         <div class="skills-grid">
           <div class="skill-group reveal">
@@ -939,8 +920,7 @@
             <p class="kicker">Contact</p>
             <h2>Build useful AI.<br />Ship reliable systems.</h2>
             <p>
-              Open to AI/ML engineering, search &amp; retrieval, and production
-              data-system conversations.
+              Let’s talk about AI engineering, search, or data systems.
             </p>
           </div>
           <div class="contact-actions">
@@ -992,6 +972,6 @@
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
-    <script src="assets/js/main.js?v=98c88362d737"></script>
+    <script src="assets/js/main.js?v=a579c8bb8c3a"></script>
   </body>
 </html>

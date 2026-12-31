@@ -115,9 +115,8 @@
         <p class="kicker">Project 02 / Conversational AI</p>
         <h1>Conversational Commerce</h1>
         <p class="case-lead">
-          A stateful shopping engine that persists requirements across turns,
-          enforces authoritative filters, and grounds comparisons strictly in
-          catalog evidence.
+          A shopping assistant that remembers what shoppers want as they refine
+          a search and compare products.
         </p>
         <dl class="case-meta">
           <div>
@@ -156,13 +155,11 @@
       <div class="case-demo-grid">
         <div>
           <p class="kicker">The problem</p>
-          <h2>Requirements evolve turn by turn.</h2>
+          <h2>What happens when the budget changes?</h2>
           <p>
-            A shopper starts broad, tightens a budget, then asks to compare two
-            candidates. Stateless search drops prior intent on every query. I
-            built a persistent shopping-task manager and grounded retrieval loop
-            that updates constraints incrementally without fabricating unseen
-            specs.
+            After asking for lightweight walking shoes, a shopper adds “under
+            $60.” The assistant keeps the original preferences and applies the
+            new budget.
           </p>
         </div>
         <div class="commerce-demo" data-commerce-demo data-motion-scene>
@@ -203,8 +200,8 @@
               <span class="state-chip is-added">Trait: Lightweight</span>
             </div>
             <p class="example-explanation" data-demo-explanation>
-              Creates persistent shopping task, runs Qdrant dense + BM25
-              retrieval, and grounds highlights in supplied catalog records.
+              Saves the shopper’s preferences and finds lightweight walking
+              shoes in the catalog.
             </p>
           </div>
           <p class="demo-footnote">
@@ -238,20 +235,18 @@
 
       <section class="case-block reveal">
         <p class="kicker">Implementation</p>
-        <h2>Strict boundaries between data, retrieval, and dialogue.</h2>
+        <h2>From catalog updates to chat.</h2>
         <div class="case-columns">
           <div>
             <h3>Reproducible catalog ETL</h3>
             <p>
-              Dedicated repository handling normalization, deduplication,
-              quality filtering, provenance, checksums, and atomic catalog
-              publication—completely decoupled from online model serving.
+              A separate pipeline cleans and deduplicates listings, tracks their
+              sources, and verifies checksums before publishing each snapshot.
             </p>
             <h3>Authoritative filtering</h3>
             <p>
-              PostgreSQL remains authoritative for canonical records and
-              mandatory constraints; Qdrant handles online dense + BM25
-              candidates with RRF and configurable reranking.
+              PostgreSQL enforces required filters. Qdrant finds candidates
+              using vector and keyword search.
             </p>
           </div>
           <div>
@@ -262,9 +257,8 @@
             </p>
             <h3>Distinct stack from Querix Search</h3>
             <p>
-              Shares the Querix frontend surface (with gated tester sign-in)
-              while isolating its Qdrant + PostgreSQL stack and access
-              contracts from Querix Search’s pgvector engine.
+              Testers sign in through Querix. Commerce has its own database,
+              search index, and access controls.
             </p>
           </div>
         </div>
@@ -277,12 +271,10 @@
 
       <section class="decision-panel reveal">
         <p class="kicker">Grounding guardrail</p>
-        <h2>Keep unknowns explicit.</h2>
+        <h2>What the catalog can confirm.</h2>
         <p>
-          The catalog relies on historical product metadata. Observed prices and
-          listing text do not assert live stock, current pricing, or
-          independently verified suitability—explanations stay strictly bounded
-          to supplied fields and mark missing attributes explicitly.
+          Prices are historical. The assistant flags missing details and cannot
+          confirm current prices, live stock, or product suitability.
         </p>
       </section>
 
@@ -346,6 +338,6 @@
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
-    <script src="../assets/js/main.js?v=98c88362d737"></script>
+    <script src="../assets/js/main.js?v=a579c8bb8c3a"></script>
   </body>
 </html>

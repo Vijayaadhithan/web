@@ -116,8 +116,8 @@
         <p class="kicker">Experience / Accenture</p>
         <h1>Enterprise GenAI &amp; claims intelligence.</h1>
         <p class="case-lead">
-          Production extraction, explainable matching, fault-tolerant GCP
-          orchestration, and retrieval foundations across client engagements.
+          I built tools to extract claims data, match claims to projects, and
+          keep search results up to date.
         </p>
         <dl class="case-meta">
           <div>
@@ -155,7 +155,7 @@
 
       <section class="case-block reveal" id="outcomes">
         <p class="kicker">Measured outcomes</p>
-        <h2>Verified impact across enterprise workflows.</h2>
+        <h2>Results across claims workflows.</h2>
         <div class="outcome-grid">
           <div>
             <strong
@@ -192,26 +192,23 @@
 
       <section class="case-block reveal">
         <p class="kicker">01 / Honda Agent</p>
-        <h2>Concurrent GenAI engine for Claims Intelligence.</h2>
+        <h2>Extracting data from automotive claims.</h2>
         <p>
-          Engineered the data-processing core behind the Honda Agent Claims
-          Intelligence Workspace—a concurrent LLM extraction pipeline that
-          contributed directly to securing a major enterprise contract.
+          I built the parallel LLM pipeline for the Honda Agent Claims
+          Intelligence Workspace. It helped secure a major enterprise contract.
         </p>
         <div class="case-columns">
           <div>
             <h3>Multi-format ingestion</h3>
             <p>
-              Built a Pandas ingestion layer to normalize heterogeneous
-              automotive files into consistent schemas prior to extraction.
+              Used Pandas to standardize automotive files before extraction.
             </p>
           </div>
           <div>
             <h3>Tri-layer confidence scoring</h3>
             <p>
-              Integrated a three-layer AI confidence algorithm to flag
-              high-priority issues and separate reliable extractions from
-              uncertain fields.
+              Added three layers of confidence scoring to flag uncertain fields
+              and high-priority issues.
             </p>
           </div>
         </div>
@@ -233,13 +230,11 @@
 
       <section class="case-block reveal">
         <p class="kicker">02 / Claims-to-project matching</p>
-        <h2>Higher precision with auditable exclusions.</h2>
+        <h2>More accurate matches with a clear audit trail.</h2>
         <p>
-          Redesigned an end-to-end GCP matching pipeline, raising average
-          matching accuracy from 40% to over 80% (93% peak, 85% binning
-          coverage). Added deterministic rule filters, negative keyword
-          matching, and a rejection-reason audit file so every excluded match is
-          traceable.
+          My GCP redesign raised average matching accuracy from 40% to over 80%.
+          I added rules, keyword exclusions, and an audit log for rejected
+          matches.
         </p>
         <div class="tag-row">
           <span>GCP</span><span>Semantic retrieval</span
@@ -249,22 +244,20 @@
 
       <section class="case-block reveal">
         <p class="kicker">03 / Cloud orchestration &amp; indexing</p>
-        <h2>Fault-tolerant scale and real-time index freshness.</h2>
+        <h2>Faster batches and a current search index.</h2>
         <div class="case-columns">
           <div>
             <h3>Serverless batch workflows</h3>
             <p>
-              Built Cloud Run and GCP Workflows pipelines handling 10,000+
-              claims per run with retry isolation, reducing batch-processing
-              time by 25%.
+              Built Cloud Run and GCP Workflows pipelines with isolated retries.
+              They handle 10,000+ claims per run and cut batch time by 25%.
             </p>
           </div>
           <div>
             <h3>BigQuery → Vector Index sync</h3>
             <p>
-              Maintained a real-time synchronization workflow between BigQuery
-              and Google Vector Index, cutting missed projects from 500/week to
-              fewer than 10/week.
+              Real-time updates cut missed projects from 500 to fewer than 10
+              per week.
             </p>
           </div>
         </div>
@@ -272,11 +265,10 @@
 
       <section class="case-block reveal">
         <p class="kicker">04 / Source identification &amp; evaluation</p>
-        <h2>Route to relevant sources before retrieval runs.</h2>
+        <h2>Choosing the right sources.</h2>
         <p>
-          Implemented a metadata-driven source identification agent that matches
-          incoming requests across heterogeneous file formats to the right
-          sources before passing them to a separate downstream retrieval agent.
+          I built an agent that uses file metadata to select relevant sources
+          for a separate retrieval agent.
         </p>
         <ol class="pipeline" aria-label="Source identification ownership">
           <li>
@@ -293,15 +285,14 @@
           </li>
         </ol>
         <p class="ownership-note">
-          My implementation scope in this workflow was source identification. I
-          also worked on retrieval evaluation under skewed data ratios and class
+          I also evaluated retrieval on datasets with uneven class
           distributions.
         </p>
       </section>
 
       <section class="case-block reveal">
         <p class="kicker">05 / Ontology &amp; knowledge graphs</p>
-        <h2>Cleaner structure behind enterprise knowledge.</h2>
+        <h2>Organizing enterprise knowledge.</h2>
         <p>
           Contributed clustering, knowledge-graph normalization, and UI mapping
           for ontology work associated with a reported 3% accuracy improvement.
@@ -315,21 +306,16 @@
       <section class="decision-panel enterprise-result reveal">
         <div>
           <p class="kicker">Additional claims analysis</p>
-          <h2>Prune candidate sets before downstream analysis.</h2>
+          <h2>Narrowing the project shortlist.</h2>
           <p>
-            On a separate claims stream, I combined time-series and statistical
-            methods with semantic similarity and lexical search for
-            classification and issue identification—reducing candidate projects
-            per claim by 40% and lowering downstream prompt load.
+            For a separate claims workflow, I combined time-series analysis,
+            statistical methods, and hybrid search to identify likely matches.
           </p>
         </div>
         <div class="result-stat">
           <strong>40<span>%</span></strong>
           <p>fewer candidate projects per claim</p>
-          <small
-            >Candidate reduction; token savings were not separately
-            quantified.</small
-          >
+          <small>Token savings were not measured separately.</small>
         </div>
       </section>
 
@@ -357,6 +343,6 @@
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
-    <script src="../assets/js/main.js?v=98c88362d737"></script>
+    <script src="../assets/js/main.js?v=a579c8bb8c3a"></script>
   </body>
 </html>

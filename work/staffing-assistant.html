@@ -114,9 +114,8 @@
         <p class="kicker">Prototype / Applied RAG</p>
         <h1>Project staffing assistant</h1>
         <p class="case-lead">
-          A multi-agent RAG prototype converting conversational staffing
-          requirements into ranked candidate shortlists, justifications, and
-          skill-gap training estimates.
+          A prototype that ranks candidates for a project, explains each match,
+          and estimates training needs.
         </p>
         <dl class="case-meta">
           <div>
@@ -169,11 +168,10 @@
 
       <section class="case-block reveal">
         <p class="kicker">Workflow</p>
-        <h2>Retrieve, rerank, compress, and explain gaps.</h2>
+        <h2>From a project brief to a shortlist.</h2>
         <p>
-          Built with the AI Refinery SDK and a FAISS index to match employee
-          profiles against natural-language project requirements while keeping
-          multi-turn state coherent across follow-ups.
+          I used the AI Refinery SDK and FAISS to match employee profiles to
+          project requirements described in chat.
         </p>
         <ol class="pipeline" aria-label="System flow">
           <li>
@@ -193,11 +191,10 @@
 
       <section class="case-block reveal">
         <p class="kicker">Implementation</p>
-        <h2>Stateful multi-turn orchestration behind a light UI.</h2>
+        <h2>Refining a search without starting over.</h2>
         <p>
-          A Flask backend bridges the agentic retrieval graph to Streamlit,
-          backed by a persistent JSON state manager so hiring leads can refine
-          skills or availability constraints without restarting the search.
+          Hiring leads can change skills or availability in Streamlit. Flask
+          connects the interface to the agents and saves each session in JSON.
         </p>
         <div class="tag-row">
           <span>AI Refinery SDK</span><span>FAISS</span><span>RAG</span
@@ -230,6 +227,6 @@
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
-    <script src="../assets/js/main.js?v=98c88362d737"></script>
+    <script src="../assets/js/main.js?v=a579c8bb8c3a"></script>
   </body>
 </html>
