@@ -11,9 +11,9 @@
     </title>
     <meta
       name="description"
-      content="A layout-to-transcription workflow for historical Swedish manuscripts using transfer learning and structured document output."
+      content="Layout-to-transcription workflow for historical Swedish manuscripts using Laypa, Loghi HTR transfer learning, and PageXML output."
     />
-    <meta name="theme-color" content="#f8f9fb" />
+    <meta name="theme-color" content="#f7f9fc" />
     <meta property="og:type" content="article" />
     <meta
       property="og:title"
@@ -21,7 +21,7 @@
     />
     <meta
       property="og:description"
-      content="A layout-to-transcription workflow for historical Swedish manuscripts using transfer learning and structured document output."
+      content="Layout-to-transcription workflow for historical Swedish manuscripts using Laypa, Loghi HTR transfer learning, and PageXML output."
     />
     <meta
       property="og:image"
@@ -35,32 +35,41 @@
           opacity: 1 !important;
           transform: none !important;
         }
-        .motion-toggle,
-        .demo-steps {
-          display: none;
+        .motion-toggle {
+          display: none !important;
         }
         @media (max-width: 760px) {
-          .site-nav {
+          body .header-inner {
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 12px;
+          }
+          body .site-nav {
             position: static;
             display: flex;
             flex-wrap: wrap;
-            grid-column: 1 / -1;
-            padding: 0 0 1rem;
+            flex-direction: row;
+            flex-basis: 100%;
+            order: 3;
+            justify-content: space-between;
+            column-gap: 8px;
+            padding: 0;
             border: 0;
             box-shadow: none;
           }
+          .site-nav .mobile-resume,
           .menu-toggle {
-            display: none;
+            display: none !important;
           }
         }
       </style></noscript
     >
-    <link rel="stylesheet" href="../assets/css/site.css?v=ffeb75d8b147" />
-  </head>
-  <body class="case-page">
+<link rel="stylesheet" href="../assets/css/site.css?v=af3c0c308c2e" />
+</head>
+  <body id="top" class="case-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header" id="top">
+    <header class="site-header">
       <div class="shell header-inner">
         <a
           class="brand"
@@ -78,11 +87,11 @@
           <span></span><span></span><span class="sr-only">Open navigation</span>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#experience">Experience</a
-          ><a href="../index.html#work">Projects</a
-          ><a href="../index.html#research">Research</a
-          ><a href="../index.html#contact">Contact</a
-          ><a
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#work">Projects</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#contact">Contact</a>
+          <a
             class="mobile-resume"
             href="../documents/Vjaadhi_Resume_1.pdf"
             target="_blank"
@@ -100,130 +109,151 @@
       </div>
       <div class="reading-progress" aria-hidden="true"><span></span></div>
     </header>
+
     <main id="main" class="shell case-main">
-      <a class="back-link" href="../index.html#work">← All work</a>
+      <a class="back-link" href="../index.html#research">← Research</a>
       <header class="case-hero">
-        <p class="kicker">04 / University team project</p>
+        <p class="kicker">Research 02 / Computer vision &amp; HTR</p>
         <h1>Swedish handwritten text recognition</h1>
         <p class="case-lead">
-          A layout-to-transcription workflow for historical Swedish manuscripts
-          using transfer learning and structured document output.
+          A layout-to-transcription pipeline for historical Swedish union
+          manuscripts combining Laypa baseline detection, Loghi transfer
+          learning, and structured PageXML output.
         </p>
         <dl class="case-meta">
           <div>
             <dt>Context</dt>
-            <dd>Project in Data Science</dd>
+            <dd>Uppsala University · Team project</dd>
           </div>
           <div>
             <dt>Period</dt>
-            <dd>September 2023–January 2024</dd>
+            <dd>Sep 2023–Jan 2024</dd>
           </div>
           <div>
-            <dt>Focus</dt>
-            <dd>Layout analysis · HTR · evaluation</dd>
+            <dt>Compute</dt>
+            <dd>NVIDIA A100 40 GB (Alvis HPC) · Apptainer</dd>
+          </div>
+        </dl>
+        <dl class="spec-strip" aria-label="Experiment specifications">
+          <div>
+            <dt>Dataset</dt>
+            <dd>Labours Memory · 1,725 historical manuscript pages</dd>
+          </div>
+          <div>
+            <dt>Layout</dt>
+            <dd>Laypa region &amp; baseline segmentation</dd>
+          </div>
+          <div>
+            <dt>Recognition</dt>
+            <dd>Loghi HTR transfer learning (TensorFlow 2)</dd>
+          </div>
+          <div>
+            <dt>Evaluation</dt>
+            <dd>90/10 split · averaged across 5 test runs (CER &amp; WER)</dd>
           </div>
         </dl>
       </header>
+
       <figure class="case-figure">
         <img
           src="../images/htr-baseline-intro.jpg"
           alt="Swedish historical manuscript with detected text lines and baselines"
           loading="lazy"
-          width="7320"
-          height="5820"
+          decoding="async"
+          width="1600"
+          height="1272"
         />
         <figcaption>
-          Layout analysis and baseline identification in historical Swedish
-          documents.
+          Detected text regions and line baselines on historical Swedish
+          manuscripts.
         </figcaption>
       </figure>
+
       <section class="case-block reveal">
-        <p class="kicker">The project</p>
-        <h2>From handwritten pages to structured text.</h2>
+        <p class="kicker">Pipeline</p>
+        <h2>From raw manuscript scans to reading-order XML.</h2>
         <p>
-          A university team project using the Labours Memory dataset of
-          historical Swedish union reports. The workflow combines Laypa for text
-          areas and baselines, Loghi HTR transfer learning for transcription,
-          and PageXML for structured output and reading order.
+          Historical union reports suffer from bleed-through, uneven baselines,
+          and cursive variation. We paired automated layout segmentation with
+          transfer-learned line recognition to output machine-readable Unicode
+          text in structured PageXML.
         </p>
+        <ol class="pipeline" aria-label="System flow">
+          <li>
+            <span>01</span><strong>Detect layout</strong>
+            <small>Locate text regions and line baselines with Laypa.</small>
+          </li>
+          <li>
+            <span>02</span><strong>Transcribe lines</strong>
+            <small>Segment lines and fine-tune Loghi HTR via transfer learning.</small>
+          </li>
+          <li>
+            <span>03</span><strong>Structure output</strong>
+            <small>Export Unicode transcriptions into PageXML with reading order.</small>
+          </li>
+        </ol>
       </section>
-      <ol class="pipeline" aria-label="System flow">
-        <li>
-          <span>01</span><strong>Detect layout</strong
-          ><small>Locate text regions and baselines with Laypa.</small>
-        </li>
-        <li>
-          <span>02</span><strong>Recognize text</strong
-          ><small
-            >Segment lines and transcribe using Loghi HTR and transfer
-            learning.</small
-          >
-        </li>
-        <li>
-          <span>03</span><strong>Structure the output</strong
-          ><small
-            >Store Unicode transcriptions in PageXML and reconstruct reading
-            order.</small
-          >
-        </li>
-      </ol>
+
       <section class="case-block reveal">
         <p class="kicker">Documented evaluation</p>
-        <h2>Results in their experimental context.</h2>
+        <h2>Historical results in experimental context.</h2>
         <div class="metric-pair">
-          <div><strong>2.56%</strong><span>Character error rate</span></div>
-          <div><strong>44.59%</strong><span>Word error rate</span></div>
+          <div>
+            <strong>2.56%</strong><span>Character error rate (CER)</span>
+          </div>
+          <div><strong>44.59%</strong><span>Word error rate (WER)</span></div>
         </div>
         <p>
-          The repository reports 1,725 images, a random 90/10
-          training–validation split, and results averaged over five tests.
-          Training used TensorFlow 2 on an NVIDIA A100 40 GB GPU on Alvis, with
-          Apptainer containers.
-        </p>
-        <p>
-          These are historical project results under the documented setup.
-          Character error rate and word error rate measure different aspects of
-          transcription quality.
+          Evaluated on 1,725 images (random 90/10 train–validation split,
+          averaged over five test runs) using TensorFlow 2 in Apptainer
+          containers on an NVIDIA A100 40 GB GPU. CER and WER capture distinct
+          aspects of transcription quality—both are reported together rather
+          than cherry-picking CER alone.
         </p>
         <div class="tag-row">
-          <span>Laypa</span><span>Loghi</span><span>TensorFlow</span
+          <span>Laypa</span><span>Loghi</span><span>TensorFlow 2</span
           ><span>Transfer learning</span><span>PageXML</span
           ><span>Apptainer</span>
         </div>
       </section>
+
       <section class="case-block reveal" id="evidence">
-        <p class="kicker">Explore the evidence</p>
-        <h2>Code, contracts &amp; documentation.</h2>
+        <p class="kicker">Source &amp; documentation</p>
+        <h2>Repository &amp; experimental logs.</h2>
         <div class="evidence-list">
           <a
             href="https://github.com/Vijayaadhithan/Swedish_HTR/blob/main/README.md"
             target="_blank"
             rel="noopener noreferrer"
             ><span
-              ><strong>Project README</strong
-              ><small
-                >Workflow, dataset, training setup, and reported CER/WER.</small
+              ><strong>Swedish HTR README</strong>
+              <small
+                >Workflow, dataset details, A100 training setup, and reported
+                CER/WER.</small
               ></span
             ><span aria-hidden="true">↗</span></a
           >
         </div>
       </section>
-      <a class="next-case" href="doorstep.html"
-        ><span>Explore another case study</span
+
+      <a class="next-case" href="staffing-assistant.html"
+        ><span>Next case study</span
         ><strong
-          >DoorStep marketplace <span aria-hidden="true">→</span></strong
+          >Project staffing assistant <span aria-hidden="true">→</span></strong
         ></a
       >
     </main>
+
     <footer class="site-footer shell">
       <p>© <span id="year">2026</span> Vijayaadhithan Tamilselvan</p>
       <div>
         <button class="motion-toggle" type="button" aria-pressed="false">
           <span class="motion-symbol" aria-hidden="true">Ⅱ</span
-          ><span data-motion-label>Pause animations</span></button
-        ><a href="#top">Back to top ↑</a>
+          ><span data-motion-label>Pause animations</span>
+        </button>
+        <a href="#top">Back to top ↑</a>
       </div>
     </footer>
-    <script src="../assets/js/main.js?v=dc5e47312bee"></script>
+    <script src="../assets/js/main.js?v=98c88362d737"></script>
   </body>
 </html>

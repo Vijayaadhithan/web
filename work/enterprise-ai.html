@@ -9,9 +9,9 @@
     <title>Enterprise AI engineering — Vijayaadhithan Tamilselvan</title>
     <meta
       name="description"
-      content="Source identification, retrieval evaluation, knowledge graph improvements, and claims intelligence—with a clear account of the components I worked on."
+      content="GenAI extraction, claims-to-project matching, serverless GCP workflows, source identification, and knowledge graph work at Accenture."
     />
-    <meta name="theme-color" content="#f8f9fb" />
+    <meta name="theme-color" content="#f7f9fc" />
     <meta property="og:type" content="article" />
     <meta
       property="og:title"
@@ -19,7 +19,7 @@
     />
     <meta
       property="og:description"
-      content="Source identification, retrieval evaluation, knowledge graph improvements, and claims intelligence—with a clear account of the components I worked on."
+      content="GenAI extraction, claims-to-project matching, serverless GCP workflows, source identification, and knowledge graph work at Accenture."
     />
     <meta
       property="og:image"
@@ -34,31 +34,42 @@
           transform: none !important;
         }
         .motion-toggle,
-        .demo-steps {
-          display: none;
+        .demo-steps,
+        .sim-toggle {
+          display: none !important;
         }
         @media (max-width: 760px) {
-          .site-nav {
+          body .header-inner {
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 12px;
+          }
+          body .site-nav {
             position: static;
             display: flex;
             flex-wrap: wrap;
-            grid-column: 1 / -1;
-            padding: 0 0 1rem;
+            flex-direction: row;
+            flex-basis: 100%;
+            order: 3;
+            justify-content: space-between;
+            column-gap: 8px;
+            padding: 0;
             border: 0;
             box-shadow: none;
           }
+          .site-nav .mobile-resume,
           .menu-toggle {
-            display: none;
+            display: none !important;
           }
         }
       </style></noscript
     >
-    <link rel="stylesheet" href="../assets/css/site.css?v=ffeb75d8b147" />
-  </head>
-  <body class="case-page">
+<link rel="stylesheet" href="../assets/css/site.css?v=af3c0c308c2e" />
+</head>
+  <body id="top" class="case-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header" id="top">
+    <header class="site-header">
       <div class="shell header-inner">
         <a
           class="brand"
@@ -76,11 +87,11 @@
           <span></span><span></span><span class="sr-only">Open navigation</span>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#experience">Experience</a
-          ><a href="../index.html#work">Projects</a
-          ><a href="../index.html#research">Research</a
-          ><a href="../index.html#contact">Contact</a
-          ><a
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#work">Projects</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#contact">Contact</a>
+          <a
             class="mobile-resume"
             href="../documents/Vjaadhi_Resume_1.pdf"
             target="_blank"
@@ -98,16 +109,15 @@
       </div>
       <div class="reading-progress" aria-hidden="true"><span></span></div>
     </header>
+
     <main id="main" class="shell case-main">
-      <a class="back-link" href="../index.html#experience"
-        >← Professional experience</a
-      >
+      <a class="back-link" href="../index.html#experience">← Experience</a>
       <header class="case-hero">
-        <p class="kicker">Selected work / Accenture</p>
-        <h1>Enterprise GenAI<br />&amp; claims intelligence.</h1>
+        <p class="kicker">Experience / Accenture</p>
+        <h1>Enterprise GenAI &amp; claims intelligence.</h1>
         <p class="case-lead">
-          Concurrent extraction, more accurate matching, scalable cloud
-          processing, and better retrieval foundations.
+          Production extraction, explainable matching, fault-tolerant GCP
+          orchestration, and retrieval foundations across client engagements.
         </p>
         <dl class="case-meta">
           <div>
@@ -120,176 +130,197 @@
           </div>
           <div>
             <dt>Period</dt>
-            <dd>February 2025–Present</dd>
+            <dd>Feb 2025–Present</dd>
+          </div>
+        </dl>
+        <dl class="spec-strip" aria-label="Core technical stack">
+          <div>
+            <dt>Extraction</dt>
+            <dd>Concurrent LLM calls, Pandas multi-format ingestion, tri-layer scoring</dd>
+          </div>
+          <div>
+            <dt>Retrieval</dt>
+            <dd>Semantic + lexical search, rule filters, rejection-reason audits</dd>
+          </div>
+          <div>
+            <dt>Cloud &amp; sync</dt>
+            <dd>Cloud Run, GCP Workflows, BigQuery → Google Vector Index</dd>
+          </div>
+          <div>
+            <dt>Knowledge &amp; eval</dt>
+            <dd>Metadata source routing, skewed-data evals, KG normalization</dd>
           </div>
         </dl>
       </header>
+
       <section class="case-block reveal" id="outcomes">
-        <p class="kicker">Selected outcomes</p>
-        <h2>Results across enterprise projects.</h2>
+        <p class="kicker">Measured outcomes</p>
+        <h2>Verified impact across enterprise workflows.</h2>
         <div class="outcome-grid">
           <div>
-            <strong>40% → 80%+</strong><span>Average matching accuracy</span
-            ><small>93% peak accuracy · 85% binning coverage</small>
+            <strong
+              >40% → <span data-count-from="40" data-count-to="80">80</span
+              >%+</strong
+            >
+            <span>Average matching accuracy</span>
+            <small>93% peak accuracy · 85% binning coverage</small>
           </div>
           <div>
-            <strong>10,000+</strong><span>Claims processed per run</span
-            ><small>Fault-tolerant serverless processing</small>
+            <strong
+              ><span
+                data-count-from="1000"
+                data-count-to="10000"
+                data-count-format="comma"
+                >10,000</span
+              >+</strong
+            >
+            <span>Claims processed per run</span>
+            <small>Fault-tolerant serverless GCP pipeline</small>
           </div>
           <div>
-            <strong>25%</strong><span>Less batch-processing time</span
-            ><small>Cloud Run and GCP Workflows</small>
+            <strong>−<span data-count-from="0" data-count-to="25">25</span>%</strong>
+            <span>Batch-processing runtime</span>
+            <small>Cloud Run &amp; GCP Workflows orchestration</small>
           </div>
           <div>
-            <strong>500 → &lt;10</strong><span>Missed projects per week</span
-            ><small>BigQuery-to-vector-index synchronization</small>
+            <strong>500 → &lt;10</strong>
+            <span>Missed projects per week</span>
+            <small>Real-time BigQuery-to-Vector-Index sync</small>
           </div>
         </div>
       </section>
+
       <section class="case-block reveal">
         <p class="kicker">01 / Honda Agent</p>
-        <h2>GenAI processing for the Claims Intelligence Workspace.</h2>
+        <h2>Concurrent GenAI engine for Claims Intelligence.</h2>
         <p>
-          I engineered the GenAI data-processing engine for the Honda Agent
-          Claims Intelligence Workspace, designing a concurrent LLM extraction
-          pipeline that contributed to securing a major enterprise contract.
+          Engineered the data-processing core behind the Honda Agent Claims
+          Intelligence Workspace—a concurrent LLM extraction pipeline that
+          contributed directly to securing a major enterprise contract.
         </p>
         <div class="case-columns">
           <div>
-            <h3>Dynamic ingestion</h3>
+            <h3>Multi-format ingestion</h3>
             <p>
-              Built a Pandas-based ingestion layer to normalize automotive
-              datasets across multiple file formats before downstream
-              processing.
+              Built a Pandas ingestion layer to normalize heterogeneous
+              automotive files into consistent schemas prior to extraction.
             </p>
           </div>
           <div>
-            <h3>Confidence &amp; issue detection</h3>
+            <h3>Tri-layer confidence scoring</h3>
             <p>
-              Integrated a tri-layer AI confidence-scoring algorithm to
-              highlight critical issues in the processed information.
+              Integrated a three-layer AI confidence algorithm to flag
+              high-priority issues and separate reliable extractions from
+              uncertain fields.
             </p>
           </div>
         </div>
-        <ol
-          class="pipeline"
-          aria-label="Illustrative GenAI data-processing workflow"
-        >
+        <ol class="pipeline" aria-label="GenAI data-processing workflow">
           <li>
-            <span>01</span><strong>Normalize</strong
-            ><small
-              >Multi-format automotive datasets and Pandas ingestion.</small
-            >
+            <span>01</span><strong>Normalize</strong>
+            <small>Multi-format automotive datasets via Pandas ingestion.</small>
           </li>
           <li>
-            <span>02</span><strong>Extract concurrently</strong
-            ><small
-              >LLM-based extraction across the incoming information.</small
-            >
+            <span>02</span><strong>Extract concurrently</strong>
+            <small>Parallel LLM extraction across incoming claim batches.</small>
           </li>
           <li>
-            <span>03</span><strong>Score &amp; surface</strong
-            ><small
-              >Tri-layer confidence scoring and critical-issue
-              identification.</small
-            >
+            <span>03</span><strong>Score &amp; surface</strong>
+            <small>Tri-layer confidence scoring and critical-issue flagging.</small>
           </li>
         </ol>
       </section>
+
       <section class="case-block reveal">
         <p class="kicker">02 / Claims-to-project matching</p>
-        <h2>Improve relevance and make exclusions explainable.</h2>
+        <h2>Higher precision with auditable exclusions.</h2>
         <p>
-          Redesigned and optimized an end-to-end matching pipeline on Google
-          Cloud Platform, increasing average matching accuracy from 40% to over
-          80%, with a peak of 93% and 85% binning coverage.
-        </p>
-        <p>
-          Implemented rule-based filters, negative keyword matching, and a
-          rejection-reason audit file to improve retrieval accuracy and make
-          model exclusions explainable.
+          Redesigned an end-to-end GCP matching pipeline, raising average
+          matching accuracy from 40% to over 80% (93% peak, 85% binning
+          coverage). Added deterministic rule filters, negative keyword
+          matching, and a rejection-reason audit file so every excluded match is
+          traceable.
         </p>
         <div class="tag-row">
           <span>GCP</span><span>Semantic retrieval</span
           ><span>Rule-based filtering</span><span>Rejection auditing</span>
         </div>
       </section>
+
       <section class="case-block reveal">
-        <p class="kicker">03 / Cloud processing &amp; indexing</p>
-        <h2>Scale the processing. Keep the index current.</h2>
+        <p class="kicker">03 / Cloud orchestration &amp; indexing</p>
+        <h2>Fault-tolerant scale and real-time index freshness.</h2>
         <div class="case-columns">
           <div>
-            <h3>Serverless orchestration</h3>
+            <h3>Serverless batch workflows</h3>
             <p>
-              Engineered a scalable workflow using Cloud Run and GCP Workflows,
-              enabling fault-tolerant processing of over 10,000 claims per run
-              and reducing batch-processing time by 25%.
+              Built Cloud Run and GCP Workflows pipelines handling 10,000+
+              claims per run with retry isolation, reducing batch-processing
+              time by 25%.
             </p>
           </div>
           <div>
-            <h3>Project synchronization</h3>
+            <h3>BigQuery → Vector Index sync</h3>
             <p>
-              Developed and maintained a real-time project-indexing workflow
-              synchronizing BigQuery data with a Google Vector Index, reducing
-              missed projects from 500 per week to fewer than 10.
+              Maintained a real-time synchronization workflow between BigQuery
+              and Google Vector Index, cutting missed projects from 500/week to
+              fewer than 10/week.
             </p>
           </div>
         </div>
       </section>
+
       <section class="case-block reveal">
         <p class="kicker">04 / Source identification &amp; evaluation</p>
-        <h2>Select relevant sources before information retrieval.</h2>
+        <h2>Route to relevant sources before retrieval runs.</h2>
         <p>
-          I worked on a source identification agent that uses metadata from
-          files in different formats to match requests with relevant sources.
-          Those sources feed a separate retrieval agent.
+          Implemented a metadata-driven source identification agent that matches
+          incoming requests across heterogeneous file formats to the right
+          sources before passing them to a separate downstream retrieval agent.
         </p>
         <ol class="pipeline" aria-label="Source identification ownership">
           <li>
-            <span>Input</span><strong>Files &amp; metadata</strong
-            ><small>Information from different file formats.</small>
+            <span>Input</span><strong>Files &amp; metadata</strong>
+            <small>Metadata extracted across varied document formats.</small>
           </li>
           <li class="owned-component">
-            <span>My component</span><strong>Source identification</strong
-            ><small>Metadata-based matching and selection.</small>
+            <span>My scope</span><strong>Source identification</strong>
+            <small>Metadata matching and source selection agent.</small>
           </li>
           <li>
-            <span>Downstream component</span><strong>Retrieval agent</strong
-            ><small>Semantic and other information-retrieval methods.</small>
+            <span>Downstream</span><strong>Retrieval agent</strong>
+            <small>Separate semantic and retrieval execution layer.</small>
           </li>
         </ol>
         <p class="ownership-note">
           My implementation scope in this workflow was source identification. I
-          also worked on retrieval evaluation under skewed data ratios and
+          also worked on retrieval evaluation under skewed data ratios and class
           distributions.
         </p>
       </section>
+
       <section class="case-block reveal">
         <p class="kicker">05 / Ontology &amp; knowledge graphs</p>
-        <h2>Improve the structure behind the knowledge.</h2>
+        <h2>Cleaner structure behind enterprise knowledge.</h2>
         <p>
-          Contributed to clustering, knowledge graph normalization, and UI
-          mapping as part of ontology work associated with a reported 3%
-          accuracy improvement.
+          Contributed clustering, knowledge-graph normalization, and UI mapping
+          for ontology work associated with a reported 3% accuracy improvement.
         </p>
         <div class="tag-row">
           <span>Clustering</span><span>KG normalization</span
           ><span>Ontology</span><span>UI mapping</span>
         </div>
       </section>
+
       <section class="decision-panel enterprise-result reveal">
         <div>
           <p class="kicker">Additional claims analysis</p>
-          <h2>Reduce the candidate set before downstream analysis.</h2>
+          <h2>Prune candidate sets before downstream analysis.</h2>
           <p>
-            On another claims project, I worked on classification,
-            categorization, and issue identification using time-series analysis,
-            statistical methods, and semantic similarity combined with lexical
-            search.
-          </p>
-          <p>
-            The hybrid approach reduced candidate projects per claim by 40%,
-            lowering downstream input-token requirements.
+            On a separate claims stream, I combined time-series and statistical
+            methods with semantic similarity and lexical search for
+            classification and issue identification—reducing candidate projects
+            per claim by 40% and lowering downstream prompt load.
           </p>
         </div>
         <div class="result-stat">
@@ -301,27 +332,31 @@
           >
         </div>
       </section>
+
       <aside class="source-note">
-        Results are based on my professional experience and reported project
-        outcomes. Average accuracy, peak accuracy, and binning coverage are
-        separate measures. The ontology result is reported as a 3% improvement,
-        without interpreting it as percentage points. Client data and internal
-        source code are not included.
+        Figures reflect professional experience and reported project outcomes.
+        Average accuracy, peak accuracy, and binning coverage are separate
+        measures. The ontology result is reported as a 3% improvement without
+        interpreting it as percentage points. Client data and internal code are
+        excluded.
       </aside>
+
       <a class="next-case" href="querix-search.html"
-        ><span>Explore independent product work</span
-        ><strong>Querix Search <span aria-hidden="true">↗</span></strong></a
+        ><span>Next case study</span
+        ><strong>Querix Search <span aria-hidden="true">→</span></strong></a
       >
     </main>
+
     <footer class="site-footer shell">
       <p>© <span id="year">2026</span> Vijayaadhithan Tamilselvan</p>
       <div>
         <button class="motion-toggle" type="button" aria-pressed="false">
           <span class="motion-symbol" aria-hidden="true">Ⅱ</span
-          ><span data-motion-label>Pause animations</span></button
-        ><a href="#top">Back to top ↑</a>
+          ><span data-motion-label>Pause animations</span>
+        </button>
+        <a href="#top">Back to top ↑</a>
       </div>
     </footer>
-    <script src="../assets/js/main.js?v=dc5e47312bee"></script>
+    <script src="../assets/js/main.js?v=98c88362d737"></script>
   </body>
 </html>

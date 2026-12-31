@@ -9,9 +9,9 @@
     <title>Project staffing assistant — Vijayaadhithan Tamilselvan</title>
     <meta
       name="description"
-      content="A retrieval-driven assistant that turns conversational project requirements into candidate matching and skill-gap analysis."
+      content="Multi-agent RAG prototype turning conversational project requirements into ranked candidate matches and skill-gap plans."
     />
-    <meta name="theme-color" content="#f8f9fb" />
+    <meta name="theme-color" content="#f7f9fc" />
     <meta property="og:type" content="article" />
     <meta
       property="og:title"
@@ -19,7 +19,7 @@
     />
     <meta
       property="og:description"
-      content="A retrieval-driven assistant that turns conversational project requirements into candidate matching and skill-gap analysis."
+      content="Multi-agent RAG prototype turning conversational project requirements into ranked candidate matches and skill-gap plans."
     />
     <meta
       property="og:image"
@@ -33,32 +33,41 @@
           opacity: 1 !important;
           transform: none !important;
         }
-        .motion-toggle,
-        .demo-steps {
-          display: none;
+        .motion-toggle {
+          display: none !important;
         }
         @media (max-width: 760px) {
-          .site-nav {
+          body .header-inner {
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 12px;
+          }
+          body .site-nav {
             position: static;
             display: flex;
             flex-wrap: wrap;
-            grid-column: 1 / -1;
-            padding: 0 0 1rem;
+            flex-direction: row;
+            flex-basis: 100%;
+            order: 3;
+            justify-content: space-between;
+            column-gap: 8px;
+            padding: 0;
             border: 0;
             box-shadow: none;
           }
+          .site-nav .mobile-resume,
           .menu-toggle {
-            display: none;
+            display: none !important;
           }
         }
       </style></noscript
     >
-    <link rel="stylesheet" href="../assets/css/site.css?v=ffeb75d8b147" />
-  </head>
-  <body class="case-page">
+<link rel="stylesheet" href="../assets/css/site.css?v=af3c0c308c2e" />
+</head>
+  <body id="top" class="case-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header" id="top">
+    <header class="site-header">
       <div class="shell header-inner">
         <a
           class="brand"
@@ -76,11 +85,11 @@
           <span></span><span></span><span class="sr-only">Open navigation</span>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#experience">Experience</a
-          ><a href="../index.html#work">Projects</a
-          ><a href="../index.html#research">Research</a
-          ><a href="../index.html#contact">Contact</a
-          ><a
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#work">Projects</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#contact">Contact</a>
+          <a
             class="mobile-resume"
             href="../documents/Vjaadhi_Resume_1.pdf"
             target="_blank"
@@ -98,107 +107,129 @@
       </div>
       <div class="reading-progress" aria-hidden="true"><span></span></div>
     </header>
+
     <main id="main" class="shell case-main">
-      <a class="back-link" href="../index.html#work">← All work</a>
+      <a class="back-link" href="../index.html#research">← Research</a>
       <header class="case-hero">
-        <p class="kicker">06 / Applied AI prototype</p>
+        <p class="kicker">Prototype / Applied RAG</p>
         <h1>Project staffing assistant</h1>
         <p class="case-lead">
-          A retrieval-driven assistant that turns conversational project
-          requirements into candidate matching and skill-gap analysis.
+          A multi-agent RAG prototype converting conversational staffing
+          requirements into ranked candidate shortlists, justifications, and
+          skill-gap training estimates.
         </p>
         <dl class="case-meta">
           <div>
             <dt>Role</dt>
-            <dd>Applied AI development</dd>
+            <dd>Applied AI prototyping</dd>
           </div>
           <div>
-            <dt>Interface</dt>
-            <dd>Streamlit + Flask</dd>
+            <dt>Stack</dt>
+            <dd>AI Refinery SDK · FAISS · Flask · Streamlit</dd>
           </div>
           <div>
             <dt>Status</dt>
-            <dd>Enterprise prototype</dd>
+            <dd>Internal enterprise prototype</dd>
+          </div>
+        </dl>
+        <dl class="spec-strip" aria-label="System specifications">
+          <div>
+            <dt>Retrieval</dt>
+            <dd>FAISS vector index over employee profiles</dd>
+          </div>
+          <div>
+            <dt>Reranking</dt>
+            <dd>BAAI/bge-reranker-large + LLM context compression</dd>
+          </div>
+          <div>
+            <dt>State</dt>
+            <dd>Persistent JSON session state for multi-turn refinement</dd>
+          </div>
+          <div>
+            <dt>Surface</dt>
+            <dd>Flask API feeding a conversational Streamlit UI</dd>
           </div>
         </dl>
       </header>
+
       <figure class="case-figure">
         <img
-          src="../images/ai-refinery-staffing-main.png"
-          alt="Project Staffing Assistant conversation and candidate matching interface"
+          src="../images/ai-refinery-staffing-results.jpg"
+          alt="Project Staffing Assistant showing ranked candidate matches, match scores, justifications, and skill-gap summary"
           loading="lazy"
-          width="3024"
-          height="1964"
+          decoding="async"
+          width="1600"
+          height="922"
         />
-        <figcaption>The conversational staffing prototype.</figcaption>
+        <figcaption>
+          Ranked candidate output with match scores, competency justifications,
+          availability, and training-gap estimates.
+        </figcaption>
       </figure>
+
       <section class="case-block reveal">
-        <p class="kicker">The problem</p>
-        <h2>Turn project requirements into a useful candidate shortlist.</h2>
+        <p class="kicker">Workflow</p>
+        <h2>Retrieve, rerank, compress, and explain gaps.</h2>
         <p>
-          I developed a multi-agent RAG prototype using the AI Refinery SDK and
-          a FAISS vector index to match employees with projects from
-          conversational requirements.
+          Built with the AI Refinery SDK and a FAISS index to match employee
+          profiles against natural-language project requirements while keeping
+          multi-turn state coherent across follow-ups.
         </p>
+        <ol class="pipeline" aria-label="System flow">
+          <li>
+            <span>01</span><strong>Parse requirements</strong>
+            <small>Extract target skills, stack, and readiness from multi-turn chat.</small>
+          </li>
+          <li>
+            <span>02</span><strong>Retrieve &amp; compress</strong>
+            <small>FAISS recall → <code>bge-reranker-large</code> → LLM context compression.</small>
+          </li>
+          <li>
+            <span>03</span><strong>Rank &amp; justify</strong>
+            <small>Output match scores, skill-gap summaries, and upskilling plans in Streamlit.</small>
+          </li>
+        </ol>
       </section>
-      <ol class="pipeline" aria-label="System flow">
-        <li>
-          <span>01</span><strong>Understand requirements</strong
-          ><small
-            >Use the conversation to capture the project and its required
-            skills.</small
-          >
-        </li>
-        <li>
-          <span>02</span><strong>Retrieve &amp; refine</strong
-          ><small
-            >FAISS retrieval, a BAAI/bge-reranker-large model, and LLM-based
-            context compression.</small
-          >
-        </li>
-        <li>
-          <span>03</span><strong>Present the analysis</strong
-          ><small
-            >Ranked candidates, skill gaps, training suggestions, and readiness
-            estimates in a Streamlit UI.</small
-          >
-        </li>
-      </ol>
+
       <section class="case-block reveal">
         <p class="kicker">Implementation</p>
-        <h2>Session-aware analysis behind a conversational UI.</h2>
+        <h2>Stateful multi-turn orchestration behind a light UI.</h2>
         <p>
-          A Flask backend connects retrieval and agent workflows to Streamlit. A
-          persistent JSON-based state manager supports multi-turn interactions.
-          The prototype explores how retrieval, reranking, and compressed
-          context can support staffing decisions.
+          A Flask backend bridges the agentic retrieval graph to Streamlit,
+          backed by a persistent JSON state manager so hiring leads can refine
+          skills or availability constraints without restarting the search.
         </p>
         <div class="tag-row">
           <span>AI Refinery SDK</span><span>FAISS</span><span>RAG</span
-          ><span>Reranking</span><span>Flask</span><span>Streamlit</span>
+          ><span>bge-reranker-large</span><span>Flask</span
+          ><span>Streamlit</span>
         </div>
       </section>
+
       <aside class="source-note">
-        Enterprise prototype described in my résumé. Screenshots illustrate the
-        application; source code and internal datasets are not publicly linked.
+        Enterprise prototype referenced in my résumé. Screenshot illustrates the
+        interface using sample profiles; internal source code and datasets are
+        not publicly linked.
       </aside>
-      <a class="next-case" href="twitch-sustainability.html"
-        ><span>Explore another case study</span
+
+      <a class="next-case" href="enterprise-ai.html"
+        ><span>Next case study</span
         ><strong
-          >Twitch sustainability research
-          <span aria-hidden="true">→</span></strong
+          >Enterprise AI engineering <span aria-hidden="true">→</span></strong
         ></a
       >
     </main>
+
     <footer class="site-footer shell">
       <p>© <span id="year">2026</span> Vijayaadhithan Tamilselvan</p>
       <div>
         <button class="motion-toggle" type="button" aria-pressed="false">
           <span class="motion-symbol" aria-hidden="true">Ⅱ</span
-          ><span data-motion-label>Pause animations</span></button
-        ><a href="#top">Back to top ↑</a>
+          ><span data-motion-label>Pause animations</span>
+        </button>
+        <a href="#top">Back to top ↑</a>
       </div>
     </footer>
-    <script src="../assets/js/main.js?v=dc5e47312bee"></script>
+    <script src="../assets/js/main.js?v=98c88362d737"></script>
   </body>
 </html>

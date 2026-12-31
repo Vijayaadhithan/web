@@ -9,9 +9,9 @@
     <title>Querix Search — Vijayaadhithan Tamilselvan</title>
     <meta
       name="description"
-      content="Turning ambiguous customer intent into relevant inventory, with a complete path from catalog preparation to search APIs and product UI."
+      content="Tenant-scoped hybrid search combining incremental Parquet ETL, deterministic routing, pgvector HNSW + BM25 retrieval, and hosted reranking."
     />
-    <meta name="theme-color" content="#f8f9fb" />
+    <meta name="theme-color" content="#f7f9fc" />
     <meta property="og:type" content="article" />
     <meta
       property="og:title"
@@ -19,7 +19,7 @@
     />
     <meta
       property="og:description"
-      content="Turning ambiguous customer intent into relevant inventory, with a complete path from catalog preparation to search APIs and product UI."
+      content="Tenant-scoped hybrid search combining incremental Parquet ETL, deterministic routing, pgvector HNSW + BM25 retrieval, and hosted reranking."
     />
     <meta
       property="og:image"
@@ -34,31 +34,41 @@
           transform: none !important;
         }
         .motion-toggle,
-        .demo-steps {
-          display: none;
+        .sim-toggle {
+          display: none !important;
         }
         @media (max-width: 760px) {
-          .site-nav {
+          body .header-inner {
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 12px;
+          }
+          body .site-nav {
             position: static;
             display: flex;
             flex-wrap: wrap;
-            grid-column: 1 / -1;
-            padding: 0 0 1rem;
+            flex-direction: row;
+            flex-basis: 100%;
+            order: 3;
+            justify-content: space-between;
+            column-gap: 8px;
+            padding: 0;
             border: 0;
             box-shadow: none;
           }
+          .site-nav .mobile-resume,
           .menu-toggle {
-            display: none;
+            display: none !important;
           }
         }
       </style></noscript
     >
-    <link rel="stylesheet" href="../assets/css/site.css?v=ffeb75d8b147" />
-  </head>
-  <body class="case-page">
+<link rel="stylesheet" href="../assets/css/site.css?v=af3c0c308c2e" />
+</head>
+  <body id="top" class="case-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header" id="top">
+    <header class="site-header">
       <div class="shell header-inner">
         <a
           class="brand"
@@ -76,11 +86,11 @@
           <span></span><span></span><span class="sr-only">Open navigation</span>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#experience">Experience</a
-          ><a href="../index.html#work">Projects</a
-          ><a href="../index.html#research">Research</a
-          ><a href="../index.html#contact">Contact</a
-          ><a
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#work">Projects</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#contact">Contact</a>
+          <a
             class="mobile-resume"
             href="../documents/Vjaadhi_Resume_1.pdf"
             target="_blank"
@@ -98,197 +108,318 @@
       </div>
       <div class="reading-progress" aria-hidden="true"><span></span></div>
     </header>
+
     <main id="main" class="shell case-main">
-      <a class="back-link" href="../index.html#work">← All work</a>
+      <a class="back-link" href="../index.html#work">← Projects</a>
       <header class="case-hero">
-        <p class="kicker">01 / Independent product engineering</p>
+        <p class="kicker">Project 01 / Search &amp; data engineering</p>
         <h1>Querix Search</h1>
         <p class="case-lead">
-          Turning ambiguous customer intent into relevant inventory, with a
-          complete path from catalog preparation to search APIs and product UI.
+          Tenant-scoped hybrid search connecting ambiguous natural-language
+          intent with relevant inventory—from catalog ETL to ranking APIs and
+          analytics.
         </p>
         <dl class="case-meta">
           <div>
             <dt>Role</dt>
-            <dd>Creator &amp; engineer</dd>
+            <dd>Creator &amp; sole engineer</dd>
           </div>
           <div>
             <dt>Scope</dt>
-            <dd>ETL · search · analytics · frontend</dd>
+            <dd>Catalog ETL · Retrieval API · Frontend · Analytics</dd>
           </div>
           <div>
-            <dt>System</dt>
-            <dd>Tenant-scoped hybrid retrieval</dd>
+            <dt>Architecture</dt>
+            <dd>3 isolated repositories (ETL, Search, UI)</dd>
+          </div>
+        </dl>
+        <dl class="spec-strip" aria-label="System specifications">
+          <div>
+            <dt>Ingestion</dt>
+            <dd>Incremental Parquet ETL, content hashes, guarded publication</dd>
+          </div>
+          <div>
+            <dt>Retrieval</dt>
+            <dd>pgvector HNSW + persistent BM25, RRF fusion, hosted reranker</dd>
+          </div>
+          <div>
+            <dt>Routing</dt>
+            <dd>Deterministic SQL fast path vs. semantic hybrid branch</dd>
+          </div>
+          <div>
+            <dt>Reliability</dt>
+            <dd>Bounded admission, Redis caching, explicit branch fallback</dd>
           </div>
         </dl>
       </header>
+
       <section class="case-block case-summary reveal">
         <p class="kicker">The problem</p>
-        <h2>A catalog rarely speaks the way a customer does.</h2>
+        <h2>Catalogs rarely speak the way shoppers search.</h2>
         <p>
-          Product and classified listings contain inconsistent descriptions,
-          attributes, and categories. Customers arrive with incomplete
-          requirements, spelling mistakes, and natural-language queries. I built
-          Querix Search to connect that intent with relevant, tenant-scoped
-          inventory.
+          Marketplace listings have messy attributes and inconsistent
+          categories, while users submit typos, partial constraints, and
+          descriptive intent. Querix Search bridges that gap with strict tenant
+          isolation and predictable serving latency.
         </p>
       </section>
+
       <ol class="pipeline" aria-label="System flow">
         <li>
-          <span>01</span><strong>Prepare the catalog</strong
-          ><small
-            >Read-only source refresh, company adapters, normalization, and
-            validation.</small
-          >
+          <span>01</span><strong>Normalize catalog</strong>
+          <small>Read-only refresh, tenant adapters, separate vector/lexical text contracts.</small>
         </li>
         <li>
-          <span>02</span><strong>Publish safely</strong
-          ><small
-            >Parquet artifacts and a validated search-ready database
-            handoff.</small
-          >
+          <span>02</span><strong>Publish atomically</strong>
+          <small>Content-hashed Parquet artifacts and quality-gated DB handoff.</small>
         </li>
         <li>
-          <span>03</span><strong>Interpret the request</strong
-          ><small
-            >Exact categories and simple filters take a deterministic path;
-            ambiguous queries take a semantic path.</small
-          >
+          <span>03</span><strong>Plan &amp; route</strong>
+          <small>Simple filters use indexed SQL; ambiguous intent routes to hybrid search.</small>
         </li>
         <li>
-          <span>04</span><strong>Retrieve &amp; rank</strong
-          ><small
-            >pgvector HNSW and persistent BM25, reciprocal-rank fusion, then
-            hosted reranking.</small
-          >
+          <span>04</span><strong>Retrieve &amp; rerank</strong>
+          <small>pgvector HNSW + persistent BM25, RRF fusion, hosted reranking.</small>
         </li>
         <li>
-          <span>05</span><strong>Deliver the product</strong
-          ><small
-            >Canonical database hydration, cursor pagination, developer docs,
-            and private analytics.</small
-          >
+          <span>05</span><strong>Serve &amp; observe</strong>
+          <small>Canonical hydration, cursor pagination, developer docs, private analytics.</small>
         </li>
       </ol>
+
       <section class="case-block reveal">
-        <p class="kicker">My contribution</p>
-        <h2>From source data to the product surface.</h2>
+        <p class="kicker">Key engineering decision</p>
+        <h2>Spend model calls only where interpretation adds value.</h2>
+        <p>
+          Exact category lookups with explicit filters take an indexed database
+          path with zero embedding calls. Descriptive or ambiguous queries
+          invoke hybrid vector + BM25 retrieval and reranking. Toggle below to
+          inspect both paths.
+        </p>
+        <div class="case-sim-wrap">
+          <div
+            class="project-preview search-preview"
+            data-search-sim
+            data-motion-scene
+            data-route-mode="semantic"
+            aria-label="Interactive Querix Search query-routing architecture"
+          >
+            <div class="preview-top">
+              <span>QUERIX / QUERY ROUTER</span>
+              <div
+                class="sim-toggle"
+                role="group"
+                aria-label="Switch example query routing mode"
+              >
+                <button
+                  type="button"
+                  data-route-choice="semantic"
+                  aria-pressed="true"
+                >
+                  Semantic
+                </button>
+                <button
+                  type="button"
+                  data-route-choice="deterministic"
+                  aria-pressed="false"
+                >
+                  Exact filter
+                </button>
+              </div>
+            </div>
+            <div class="sim-query-bar" aria-live="polite">
+              <span class="sim-query-text" data-sim-query
+                >"breathable shoes for daily walking"</span
+              >
+              <span class="sim-route-badge" data-sim-badge
+                >Hybrid RRF + Rerank</span
+              >
+            </div>
+            <svg
+              class="routing-svg"
+              viewBox="0 0 460 218"
+              role="img"
+              aria-label="Query router branching between indexed SQL lookup and hybrid vector plus BM25 retrieval"
+            >
+              <g class="path-fast">
+                <path class="svg-wire" d="M 230 36 V 52 H 85 V 74" />
+                <path class="svg-pulse svg-pulse-fast" d="M 230 36 V 52 H 85 V 74" />
+                <path class="svg-wire" d="M 85 118 V 195 H 160" />
+                <path class="svg-pulse svg-pulse-fast" d="M 85 118 V 195 H 160" />
+              </g>
+              <g class="path-semantic">
+                <path class="svg-wire" d="M 230 36 V 52 H 315 V 63" />
+                <path class="svg-pulse" d="M 230 36 V 52 H 315 V 63" />
+                <path class="svg-wire" d="M 315 63 H 244 V 74" />
+                <path class="svg-pulse" d="M 315 63 H 244 V 74" />
+                <path class="svg-wire" d="M 315 63 H 386 V 74" />
+                <path class="svg-pulse" d="M 315 63 H 386 V 74" />
+                <path class="svg-wire" d="M 244 118 V 130 H 315 V 138" />
+                <path class="svg-pulse" d="M 244 118 V 130 H 315 V 138" />
+                <path class="svg-wire" d="M 386 118 V 130 H 315 V 138" />
+                <path class="svg-pulse" d="M 386 118 V 130 H 315 V 138" />
+                <path class="svg-wire" d="M 315 162 V 195 H 300" />
+                <path class="svg-pulse" d="M 315 162 V 195 H 300" />
+              </g>
+              <g>
+                <rect class="svg-node" x="148" y="6" width="164" height="30" rx="6" />
+                <text class="svg-node-title" x="230" y="25" text-anchor="middle">
+                  Tenant Query Planner
+                </text>
+              </g>
+              <g>
+                <rect class="svg-node node-fast" x="14" y="74" width="142" height="44" rx="6" />
+                <text class="svg-node-title" x="85" y="93" text-anchor="middle">
+                  Indexed SQL Filter
+                </text>
+                <text class="svg-node-sub" x="85" y="108" text-anchor="middle">
+                  0 embeddings · exact
+                </text>
+              </g>
+              <g>
+                <rect class="svg-node node-semantic" x="182" y="74" width="124" height="44" rx="6" />
+                <text class="svg-node-title" x="244" y="93" text-anchor="middle">
+                  pgvector HNSW
+                </text>
+                <text class="svg-node-sub" x="244" y="108" text-anchor="middle">
+                  dense semantic
+                </text>
+              </g>
+              <g>
+                <rect class="svg-node node-semantic" x="324" y="74" width="124" height="44" rx="6" />
+                <text class="svg-node-title" x="386" y="93" text-anchor="middle">
+                  Persistent BM25
+                </text>
+                <text class="svg-node-sub" x="386" y="108" text-anchor="middle">
+                  exact lexical
+                </text>
+              </g>
+              <g>
+                <rect class="svg-node node-semantic" x="220" y="138" width="190" height="24" rx="5" />
+                <text class="svg-node-sub" x="315" y="153" text-anchor="middle">
+                  RRF Fusion + Hosted Reranker
+                </text>
+              </g>
+              <g>
+                <rect class="svg-node" x="160" y="178" width="140" height="34" rx="6" />
+                <text class="svg-node-title" x="230" y="199" text-anchor="middle">
+                  Ranked Inventory
+                </text>
+              </g>
+            </svg>
+            <div class="preview-caption">
+              <span data-sim-caption
+                >Ambiguous intent → pgvector HNSW + BM25 → RRF → reranker</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-block reveal">
+        <p class="kicker">Implementation</p>
+        <h2>Three clean boundaries, one serving contract.</h2>
         <div class="case-columns">
           <div>
             <h3>Search &amp; serving</h3>
             <p>
-              Structured query planning, tenant-scoped filters and API access,
-              hybrid retrieval, ranking, pagination, result caching, and API
+              Structured query planning, tenant-scoped API keys, hybrid
+              retrieval, cursor pagination, Redis caching, and request
               diagnostics.
             </p>
             <h3>Data foundation</h3>
             <p>
-              Incremental catalog preparation with separate vector and lexical
-              text contracts, content hashes, quality gates, and guarded
-              publication.
+              Incremental ETL with separate dense and lexical text contracts,
+              content hashes, quality gates, and atomic publication.
             </p>
           </div>
           <div>
             <h3>Product &amp; analytics</h3>
             <p>
-              A React and TypeScript website, developer documentation, and
-              separate company and internal analytics experiences with
-              session-based access.
+              React + TypeScript product site, developer documentation, and
+              session-authenticated tenant and internal analytics dashboards.
             </p>
-            <h3>Operational behavior</h3>
+            <h3>Graceful degradation</h3>
             <p>
-              Serving-path readiness, bounded admission, persistent indexes, and
-              explicit degradation when a retrieval branch or hosted reranker is
-              unavailable.
+              Serving readiness checks, bounded admission, persistent lexical
+              indexes, and explicit fallback if a vector branch or hosted
+              reranker is unavailable.
             </p>
           </div>
         </div>
-      </section>
-      <section class="decision-panel">
-        <p class="kicker">An engineering decision</p>
-        <h2>Spend model calls where interpretation adds value.</h2>
-        <p>
-          Exact catalog categories with simple stated filters use indexed
-          database lookup. Descriptive or ambiguous requests use embeddings and
-          hybrid retrieval. The routing preserves explicit client filters while
-          avoiding unnecessary model work on straightforward queries.
-        </p>
-      </section>
-      <section class="case-block reveal">
-        <h2>Three repositories. One search experience.</h2>
-        <p>
-          The ETL prepares retrieval content; the search service owns embedding
-          generation and online ranking; the frontend presents the product and
-          its integration contract. Those responsibilities stay explicit so a
-          pipeline change does not silently become a serving change.
-        </p>
         <div class="tag-row">
           <span>Python</span><span>FastAPI</span><span>pgvector</span
           ><span>BM25</span><span>Redis</span><span>Parquet</span
           ><span>React</span><span>TypeScript</span>
         </div>
       </section>
+
       <section class="case-block reveal" id="evidence">
-        <p class="kicker">Explore the evidence</p>
-        <h2>Architecture, contracts &amp; documentation.</h2>
+        <p class="kicker">Documentation</p>
+        <h2>Architecture &amp; integration contracts.</h2>
         <div class="evidence-list">
           <a
             href="https://querix.co/developers/architecture"
             target="_blank"
             rel="noopener noreferrer"
             ><span
-              ><strong>Search backend</strong
-              ><small
+              ><strong>Search backend architecture</strong>
+              <small
                 >Routing, tenant boundaries, retrieval, reranking, and
                 operations.</small
               ></span
             ><span aria-hidden="true">↗</span></a
-          ><a
+          >
+          <a
             href="https://querix.co/developers/data-pipeline"
             target="_blank"
             rel="noopener noreferrer"
             ><span
-              ><strong>Catalog ETL</strong
-              ><small
-                >Normalization, validation, incremental processing, and
+              ><strong>Catalog ETL pipeline</strong>
+              <small
+                >Normalization, validation, incremental hashing, and
                 publishing.</small
               ></span
             ><span aria-hidden="true">↗</span></a
-          ><a
+          >
+          <a
             href="https://querix.co/developers"
             target="_blank"
             rel="noopener noreferrer"
             ><span
-              ><strong>Querix frontend</strong
-              ><small
-                >Product pages, developer documentation, and private
-                analytics.</small
+              ><strong>Developer documentation</strong>
+              <small
+                >Product surface, API contracts, and analytics overview.</small
               ></span
             ><span aria-hidden="true">↗</span></a
-          ><a href="https://querix.co" target="_blank" rel="noopener noreferrer"
+          >
+          <a href="https://querix.co" target="_blank" rel="noopener noreferrer"
             ><span
-              ><strong>Visit Querix</strong
-              ><small>Explore the public product website.</small></span
+              ><strong>querix.co</strong>
+              <small>Public product website.</small></span
             ><span aria-hidden="true">↗</span></a
           >
         </div>
       </section>
+
       <a class="next-case" href="conversational-commerce.html"
-        ><span>Explore another case study</span
+        ><span>Next case study</span
         ><strong
-          >Conversational commerce <span aria-hidden="true">→</span></strong
+          >Conversational Commerce <span aria-hidden="true">→</span></strong
         ></a
       >
     </main>
+
     <footer class="site-footer shell">
       <p>© <span id="year">2026</span> Vijayaadhithan Tamilselvan</p>
       <div>
         <button class="motion-toggle" type="button" aria-pressed="false">
           <span class="motion-symbol" aria-hidden="true">Ⅱ</span
-          ><span data-motion-label>Pause animations</span></button
-        ><a href="#top">Back to top ↑</a>
+          ><span data-motion-label>Pause animations</span>
+        </button>
+        <a href="#top">Back to top ↑</a>
       </div>
     </footer>
-    <script src="../assets/js/main.js?v=dc5e47312bee"></script>
+    <script src="../assets/js/main.js?v=98c88362d737"></script>
   </body>
 </html>

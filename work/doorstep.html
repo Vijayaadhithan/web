@@ -9,9 +9,9 @@
     <title>DoorStep marketplace — Vijayaadhithan Tamilselvan</title>
     <meta
       name="description"
-      content="A local commerce platform connecting customers, shops, and service providers through a shared web and native Android architecture."
+      content="Multi-role local commerce platform spanning React web and native Kotlin Android over a shared Express, PostgreSQL, and Redis/BullMQ backend."
     />
-    <meta name="theme-color" content="#f8f9fb" />
+    <meta name="theme-color" content="#f7f9fc" />
     <meta property="og:type" content="article" />
     <meta
       property="og:title"
@@ -19,7 +19,7 @@
     />
     <meta
       property="og:description"
-      content="A local commerce platform connecting customers, shops, and service providers through a shared web and native Android architecture."
+      content="Multi-role local commerce platform spanning React web and native Kotlin Android over a shared Express, PostgreSQL, and Redis/BullMQ backend."
     />
     <meta
       property="og:image"
@@ -33,32 +33,41 @@
           opacity: 1 !important;
           transform: none !important;
         }
-        .motion-toggle,
-        .demo-steps {
-          display: none;
+        .motion-toggle {
+          display: none !important;
         }
         @media (max-width: 760px) {
-          .site-nav {
+          body .header-inner {
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 12px;
+          }
+          body .site-nav {
             position: static;
             display: flex;
             flex-wrap: wrap;
-            grid-column: 1 / -1;
-            padding: 0 0 1rem;
+            flex-direction: row;
+            flex-basis: 100%;
+            order: 3;
+            justify-content: space-between;
+            column-gap: 8px;
+            padding: 0;
             border: 0;
             box-shadow: none;
           }
+          .site-nav .mobile-resume,
           .menu-toggle {
-            display: none;
+            display: none !important;
           }
         }
       </style></noscript
     >
-    <link rel="stylesheet" href="../assets/css/site.css?v=ffeb75d8b147" />
-  </head>
-  <body class="case-page">
+<link rel="stylesheet" href="../assets/css/site.css?v=af3c0c308c2e" />
+</head>
+  <body id="top" class="case-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header" id="top">
+    <header class="site-header">
       <div class="shell header-inner">
         <a
           class="brand"
@@ -76,11 +85,11 @@
           <span></span><span></span><span class="sr-only">Open navigation</span>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-          <a href="../index.html#experience">Experience</a
-          ><a href="../index.html#work">Projects</a
-          ><a href="../index.html#research">Research</a
-          ><a href="../index.html#contact">Contact</a
-          ><a
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#work">Projects</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#contact">Contact</a>
+          <a
             class="mobile-resume"
             href="../documents/Vjaadhi_Resume_1.pdf"
             target="_blank"
@@ -98,95 +107,106 @@
       </div>
       <div class="reading-progress" aria-hidden="true"><span></span></div>
     </header>
+
     <main id="main" class="shell case-main">
-      <a class="back-link" href="../index.html#work">← All work</a>
+      <a class="back-link" href="../index.html#work">← Projects</a>
       <header class="case-hero">
-        <p class="kicker">05 / Independent full-stack project</p>
+        <p class="kicker">Project 03 / Full-stack systems</p>
         <h1>DoorStep marketplace</h1>
         <p class="case-lead">
-          A local commerce platform connecting customers, shops, and service
-          providers through a shared web and native Android architecture.
+          A multi-role local commerce platform connecting customers, shops, and
+          service providers across React web and native Kotlin Android.
         </p>
         <dl class="case-meta">
           <div>
             <dt>Role</dt>
-            <dd>Architecture &amp; full-stack development</dd>
+            <dd>System architecture &amp; full-stack engineering</dd>
           </div>
           <div>
             <dt>Clients</dt>
-            <dd>Web · native Android</dd>
+            <dd>React Web · Native Kotlin Android</dd>
           </div>
           <div>
             <dt>Scope</dt>
-            <dd>Marketplace · booking · administration</dd>
+            <dd>Marketplace · Service booking · Admin console</dd>
+          </div>
+        </dl>
+        <dl class="spec-strip" aria-label="System specifications">
+          <div>
+            <dt>Clients</dt>
+            <dd>React + Vite web app; Kotlin + Jetpack Compose Android app</dd>
+          </div>
+          <div>
+            <dt>Backend API</dt>
+            <dd>Express + TypeScript, Zod validation, RBAC sessions</dd>
+          </div>
+          <div>
+            <dt>Storage</dt>
+            <dd>PostgreSQL with Drizzle ORM, Redis cache &amp; queues</dd>
+          </div>
+          <div>
+            <dt>Async &amp; push</dt>
+            <dd>BullMQ background workers, SSE updates, Firebase push</dd>
           </div>
         </dl>
       </header>
+
       <figure class="case-figure">
         <img
-          src="../images/doorstep-web-home.png"
+          src="../images/doorstep-web-home.jpg"
           alt="DoorStep web application home screen"
           loading="lazy"
-          width="1800"
-          height="1083"
+          decoding="async"
+          width="1440"
+          height="788"
         />
         <figcaption>
-          The DoorStep web experience, backed by the same API used by the native
-          Android app.
+          DoorStep web marketplace backed by the same API powering the native
+          Android client.
         </figcaption>
       </figure>
+
       <section class="case-block reveal">
-        <p class="kicker">The product</p>
-        <h2>Local products and services, across web and Android.</h2>
+        <p class="kicker">Architecture</p>
+        <h2>One API contract across web and native mobile.</h2>
         <p>
-          I built DoorStep as a multi-role local commerce platform for product
-          discovery, service booking, and administration. A React web
-          application and native Kotlin Android application share an Express API
-          and PostgreSQL data model.
+          Designed a shared backend and typed relational schema so customers,
+          shop owners, service providers, and admins operate over consistent
+          business workflows across both web and Android.
         </p>
+        <ol class="pipeline" aria-label="System flow">
+          <li>
+            <span>01</span><strong>Web &amp; Android</strong>
+            <small>React + Vite on web; Kotlin + Jetpack Compose on Android.</small>
+          </li>
+          <li>
+            <span>02</span><strong>Shared API</strong>
+            <small>Express + TypeScript with Zod validation and role-based access.</small>
+          </li>
+          <li>
+            <span>03</span><strong>Data &amp; workers</strong>
+            <small>PostgreSQL (Drizzle), Redis, BullMQ jobs, SSE, and Firebase push.</small>
+          </li>
+        </ol>
       </section>
-      <ol class="pipeline" aria-label="System flow">
-        <li>
-          <span>01</span><strong>Web &amp; Android</strong
-          ><small
-            >React and Vite on the web; Kotlin and Jetpack Compose on
-            mobile.</small
-          >
-        </li>
-        <li>
-          <span>02</span><strong>Shared API</strong
-          ><small
-            >Express and TypeScript for business workflows, roles, sessions, and
-            validation.</small
-          >
-        </li>
-        <li>
-          <span>03</span><strong>Data &amp; background work</strong
-          ><small
-            >PostgreSQL with Drizzle, Redis, BullMQ jobs, SSE events, and
-            Firebase notifications.</small
-          >
-        </li>
-      </ol>
+
       <section class="case-block reveal">
         <p class="kicker">My contribution</p>
-        <h2>One backend, consistent business workflows.</h2>
+        <h2>Typed schemas, queues, and cross-client parity.</h2>
         <div class="case-columns">
           <div>
-            <h3>Architecture &amp; data</h3>
+            <h3>Data &amp; API contracts</h3>
             <p>
-              A shared API and PostgreSQL schema, with Drizzle and Zod
-              supporting typed data access and validation across marketplace and
-              booking workflows.
+              Defined the PostgreSQL/Drizzle schema, Zod request validation, and
+              role-gated workflows across ordering, bookings, and verification.
             </p>
           </div>
           <div>
-            <h3>Product delivery</h3>
+            <h3>Delivery &amp; operations</h3>
             <p>
-              Web and Android interfaces, role-based access, notifications, and
-              deployment tooling. I used AI coding agents to accelerate
-              implementation while focusing on system architecture and
-              integration.
+              Integrated web, Android, real-time notifications, and admin
+              monitoring. Used AI coding agents to accelerate implementation
+              while owning architecture and integration.
             </p>
           </div>
         </div>
@@ -196,70 +216,79 @@
           ><span>BullMQ</span><span>Kotlin</span>
         </div>
       </section>
+
       <div class="case-gallery">
         <figure class="case-figure">
           <img
-            src="../images/doorstep-web-services.png"
+            src="../images/doorstep-web-services.jpg"
             alt="DoorStep service discovery interface"
             loading="lazy"
-            width="1800"
-            height="1169"
+            decoding="async"
+            width="1440"
+            height="788"
           />
-          <figcaption>Service discovery on the web.</figcaption>
+          <figcaption>Location-scoped service discovery.</figcaption>
         </figure>
         <figure class="case-figure">
           <img
-            src="../images/doorstep-web-admin.png"
-            alt="DoorStep administration interface"
+            src="../images/doorstep-web-admin.jpg"
+            alt="DoorStep administration console"
             loading="lazy"
-            width="1800"
-            height="1169"
+            decoding="async"
+            width="1440"
+            height="788"
           />
-          <figcaption>Administration and platform operations.</figcaption>
+          <figcaption>Admin console: verification, orders, and system health.</figcaption>
         </figure>
       </div>
+
       <section class="case-block reveal" id="evidence">
-        <p class="kicker">Explore the evidence</p>
-        <h2>Code, contracts &amp; documentation.</h2>
+        <p class="kicker">Source &amp; documentation</p>
+        <h2>Repositories &amp; build guides.</h2>
         <div class="evidence-list">
           <a
             href="https://github.com/Vijayaadhithan/full_stack_app/blob/main/README.md"
             target="_blank"
             rel="noopener noreferrer"
             ><span
-              ><strong>Platform README</strong
-              ><small
-                >Architecture, web and Android setup, operations, and
+              ><strong>Platform README</strong>
+              <small
+                >System architecture, web/Android setup, operations, and
                 deployment.</small
               ></span
             ><span aria-hidden="true">↗</span></a
-          ><a
+          >
+          <a
             href="https://github.com/Vijayaadhithan/full_stack_app/blob/main/doorstep-android/README.md"
             target="_blank"
             rel="noopener noreferrer"
             ><span
-              ><strong>Android documentation</strong
-              ><small>Native app build and release documentation.</small></span
+              ><strong>Android documentation</strong>
+              <small>Native Kotlin client build and release notes.</small></span
             ><span aria-hidden="true">↗</span></a
           >
         </div>
       </section>
-      <a class="next-case" href="staffing-assistant.html"
-        ><span>Explore another case study</span
+
+      <a class="next-case" href="twitch-sustainability.html"
+        ><span>Next case study</span
         ><strong
-          >Project staffing assistant <span aria-hidden="true">→</span></strong
+          >Is Twitch sustainable? (MSc Thesis)
+          <span aria-hidden="true">→</span></strong
         ></a
       >
     </main>
+
     <footer class="site-footer shell">
       <p>© <span id="year">2026</span> Vijayaadhithan Tamilselvan</p>
       <div>
         <button class="motion-toggle" type="button" aria-pressed="false">
           <span class="motion-symbol" aria-hidden="true">Ⅱ</span
-          ><span data-motion-label>Pause animations</span></button
-        ><a href="#top">Back to top ↑</a>
+          ><span data-motion-label>Pause animations</span>
+        </button>
+        <a href="#top">Back to top ↑</a>
       </div>
     </footer>
-    <script src="../assets/js/main.js?v=dc5e47312bee"></script>
+    <script src="../assets/js/main.js?v=98c88362d737"></script>
   </body>
 </html>
